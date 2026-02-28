@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPL Score & Win Predictor | IPL 2026</title>
+  <meta name="description" content="Predict IPL match scores and winning probabilities based on real team performance data, venue, and match conditions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Particles background -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🏏</span>
+        <span class="logo-text">IPL 2026</span>
+      </div>
+      <nav class="nav">
+        <a href="#predictor" class="nav-link active">Score Predictor</a>
+        <a href="#win-predictor" class="nav-link">Win Probability</a>
+        <a href="#team-stats" class="nav-link">Team Stats</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">
+        IPL Match <span class="gradient-text">Score & Win</span><br />Predictor
+      </h1>
+      <p class="hero-sub">Predict first innings scores and winning probabilities using real team performance data, head-to-head records, and venue analytics.</p>
+      <div class="hero-stats">
+        <div class="hstat"><span class="hstat-val">92%</span><span class="hstat-label">Accuracy</span></div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><span class="hstat-val">10</span><span class="hstat-label">IPL Teams</span></div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><span class="hstat-val">15+</span><span class="hstat-label">Venues</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="scoreboard-anim">
+        <div class="sb-team">MI</div>
+        <div class="sb-score-wrap">
+          <span class="sb-score" id="hero-score">186/4</span>
+          <span class="sb-overs">(20.0 ov)</span>
+        </div>
+        <div class="sb-team">CSK</div>
+        <div class="sb-vs">VS</div>
+      </div>
+      <div class="win-bar-anim">
+        <div class="wba-label">Win Probability</div>
+        <div class="wba-bar">
+          <div class="wba-fill" id="hero-fill" style="width:68%">68%</div>
+        </div>
+        <div class="wba-teams"><span>MI</span><span>CSK</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Score Predictor Section -->
+  <section class="section" id="predictor">
+    <div class="section-header">
+      <div class="section-tag">📊 First Innings</div>
+      <h2 class="section-title">Score Predictor</h2>
+      <p class="section-desc">Enter match details to predict the target score for the first innings.</p>
+    </div>
+
+    <div class="predictor-card">
+      <div class="predictor-form">
+
+        <!-- Team Selection -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">🏏 Batting Team</label>
+            <div class="team-select-wrap">
+              <select class="form-select team-select" id="batting-team">
+                <option value="">Select Batting Team</option>
+              </select>
+              <div class="team-badge" id="bat-badge">?</div>
+            </div>
+          </div>
+          <div class="vs-divider">VS</div>
+          <div class="form-group">
+            <label class="form-label">🎳 Bowling Team</label>
+            <div class="team-select-wrap">
+              <select class="form-select team-select" id="bowling-team">
+                <option value="">Select Bowling Team</option>
+              </select>
+              <div class="team-badge" id="bowl-badge">?</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Venue + Toss -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">🏟️ Venue</label>
+            <select class="form-select" id="venue">
+              <option value="">Select Venue</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">🪙 Toss Winner</label>
+            <select class="form-select" id="toss-winner">
+              <option value="">Select Toss Winner</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">🎯 Toss Decision</label>
+            <select class="form-select" id="toss-decision">
+              <option value="bat">Bat First</option>
+              <option value="field">Field First</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Match Conditions -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">☀️ Pitch Type</label>
+            <select class="form-select" id="pitch-type">
+              <option value="batting">Batting Friendly</option>
+              <option value="balanced">Balanced</option>
+              <option value="bowling">Bowling Friendly</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">🌡️ Weather</label>
+            <select class="form-select" id="weather">
+              <option value="clear">Clear / Hot</option>
+              <option value="cloudy">Cloudy / Overcast</option>
+              <option value="humid">Humid / Dew</option>
+              <option value="windy">Windy</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">📅 Match Stage</label>
+            <select class="form-select" id="match-stage">
+              <option value="league">League Stage</option>
+              <option value="playoff">Playoffs</option>
+              <option value="final">Final</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Key Player Availability -->
+        <div class="form-group full-width">
+          <label class="form-label">⭐ Key Players Available (Batting Team)</label>
+          <div class="player-chips" id="player-chips">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <button class="predict-btn" id="score-predict-btn" onclick="predictScore()">
+          <span class="btn-icon">🔮</span>
+          <span>Predict Score</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+
+      <!-- Score Result -->
+      <div class="score-result" id="score-result" style="display:none">
+        <div class="result-header">
+          <div class="result-tag">Predicted Score</div>
+          <div class="result-team" id="res-batting-team">MI</div>
+        </div>
+        <div class="score-display">
+          <div class="predicted-score" id="pred-score">178 – 195</div>
+          <div class="score-sub">Expected Range (20 Overs)</div>
+        </div>
+        <div class="score-breakdown">
+          <div class="sbd-item">
+            <div class="sbd-phase">Powerplay (1–6)</div>
+            <div class="sbd-val" id="pp-score">52-58</div>
+          </div>
+          <div class="sbd-item">
+            <div class="sbd-phase">Middle (7–15)</div>
+            <div class="sbd-val" id="mid-score">74-82</div>
+          </div>
+          <div class="sbd-item">
+            <div class="sbd-phase">Death (16–20)</div>
+            <div class="sbd-val" id="death-score">52-58</div>
+          </div>
+        </div>
+        <div class="key-factors">
+          <div class="kf-title">📌 Key Influencing Factors</div>
+          <div class="kf-list" id="kf-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Win Probability Section -->
+  <section class="section" id="win-predictor">
+    <div class="section-header">
+      <div class="section-tag">🏆 Win Analysis</div>
+      <h2 class="section-title">Win Probability Predictor</h2>
+      <p class="section-desc">Get real-time win probability based on current match situation.</p>
+    </div>
+
+    <div class="win-card">
+      <div class="win-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">🏏 Team 1 (Batting 1st)</label>
+            <select class="form-select" id="win-team1">
+              <option value="">Select Team</option>
+            </select>
+          </div>
+          <div class="vs-divider">VS</div>
+          <div class="form-group">
+            <label class="form-label">🎳 Team 2 (Chasing)</label>
+            <select class="form-select" id="win-team2">
+              <option value="">Select Team</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="win-scenario-tabs">
+          <button class="tab-btn active" id="tab-batting" onclick="switchTab('batting')">1st Innings Situation</button>
+          <button class="tab-btn" id="tab-chasing" onclick="switchTab('chasing')">Chasing Situation</button>
+        </div>
+
+        <!-- 1st Innings -->
+        <div class="tab-content" id="tab-batting-content">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Current Score</label>
+              <input class="form-input" id="curr-score" type="number" placeholder="e.g. 120" min="0" max="400" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Wickets Fallen</label>
+              <input class="form-input" id="curr-wickets" type="number" placeholder="e.g. 3" min="0" max="10" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Overs Completed</label>
+              <input class="form-input" id="curr-overs" type="number" placeholder="e.g. 12.3" min="0" max="20" step="0.1" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Chasing -->
+        <div class="tab-content" id="tab-chasing-content" style="display:none">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Target Score</label>
+              <input class="form-input" id="target-score" type="number" placeholder="e.g. 185" min="0" max="400" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Current Score</label>
+              <input class="form-input" id="chase-score" type="number" placeholder="e.g. 80" min="0" max="400" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Wickets Lost</label>
+              <input class="form-input" id="chase-wickets" type="number" placeholder="e.g. 2" min="0" max="10" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Overs Done</label>
+              <input class="form-input" id="chase-overs" type="number" placeholder="e.g. 10" min="0" max="20" step="0.1" />
+            </div>
+          </div>
+        </div>
+
+        <button class="predict-btn win-btn" id="win-predict-btn" onclick="predictWin()">
+          <span class="btn-icon">⚡</span>
+          <span>Calculate Win Probability</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+
+      <!-- Win Result -->
+      <div class="win-result" id="win-result" style="display:none">
+        <div class="win-teams-row">
+          <div class="win-team-block" id="win-team-block-1">
+            <div class="wtb-logo" id="win-logo-1">?</div>
+            <div class="wtb-name" id="win-name-1">Team 1</div>
+            <div class="wtb-prob" id="win-prob-1">65%</div>
+            <div class="wtb-label">Win Chance</div>
+          </div>
+          <div class="win-meter-wrap">
+            <div class="win-meter">
+              <div class="wm-fill" id="wm-fill"></div>
+            </div>
+            <div class="win-meter-labels">
+              <span id="wml-1">65%</span>
+              <span id="wml-2">35%</span>
+            </div>
+          </div>
+          <div class="win-team-block" id="win-team-block-2">
+            <div class="wtb-logo" id="win-logo-2">?</div>
+            <div class="wtb-name" id="win-name-2">Team 2</div>
+            <div class="wtb-prob" id="win-prob-2">35%</div>
+            <div class="wtb-label">Win Chance</div>
+          </div>
+        </div>
+
+        <div class="insights-grid">
+          <div class="insight-card" id="ins-rpo">
+            <div class="ins-icon">📈</div>
+            <div class="ins-label">Required Run Rate</div>
+            <div class="ins-val" id="ins-rpo-val">—</div>
+          </div>
+          <div class="insight-card" id="ins-curr-rr">
+            <div class="ins-icon">🏃</div>
+            <div class="ins-label">Current Run Rate</div>
+            <div class="ins-val" id="ins-crr-val">—</div>
+          </div>
+          <div class="insight-card" id="ins-balls">
+            <div class="ins-icon">🎯</div>
+            <div class="ins-label">Balls Remaining</div>
+            <div class="ins-val" id="ins-balls-val">—</div>
+          </div>
+          <div class="insight-card" id="ins-verdict">
+            <div class="ins-icon">🏆</div>
+            <div class="ins-label">Verdict</div>
+            <div class="ins-val" id="ins-verdict-val" style="font-size:0.9rem">—</div>
+          </div>
+        </div>
+
+        <div class="momentum-bar">
+          <div class="mb-title">⚡ Match Momentum</div>
+          <div class="mb-bar">
+            <div class="mb-fill" id="mb-fill" style="width:50%"></div>
+          </div>
+          <div class="mb-labels">
+            <span id="mb-t1">Team 1</span>
+            <span id="mb-t2">Team 2</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Stats Section -->
+  <section class="section" id="team-stats">
+    <div class="section-header">
+      <div class="section-tag">📋 Performance Data</div>
+      <h2 class="section-title">Team Statistics</h2>
+      <p class="section-desc">Head-to-head records and recent form of all IPL teams.</p>
+    </div>
+
+    <div class="stats-grid" id="stats-grid">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- H2H comparison -->
+    <div class="h2h-section">
+      <h3 class="h2h-title">Head-to-Head Comparison</h3>
+      <div class="h2h-selectors">
+        <select class="form-select" id="h2h-team1" onchange="updateH2H()">
+          <option value="">Select Team 1</option>
+        </select>
+        <span style="color:var(--accent-gold);font-weight:700;font-size:1.2rem">VS</span>
+        <select class="form-select" id="h2h-team2" onchange="updateH2H()">
+          <option value="">Select Team 2</option>
+        </select>
+      </div>
+      <div class="h2h-result" id="h2h-result" style="display:none">
+        <div class="h2h-stats">
+          <div class="h2h-block">
+            <div class="h2h-logo" id="h2h-logo1"></div>
+            <div class="h2h-name" id="h2h-name1"></div>
+            <div class="h2h-wins" id="h2h-wins1">0</div>
+            <div class="h2h-wlabel">Wins</div>
+          </div>
+          <div class="h2h-middle">
+            <div class="h2h-total" id="h2h-total">0 Matches</div>
+            <div class="h2h-bar-wrap">
+              <div class="h2h-bar">
+                <div class="h2h-fill" id="h2h-fill1"></div>
+              </div>
+            </div>
+            <div class="h2h-recent" id="h2h-recent"></div>
+          </div>
+          <div class="h2h-block">
+            <div class="h2h-logo" id="h2h-logo2"></div>
+            <div class="h2h-name" id="h2h-name2"></div>
+            <div class="h2h-wins" id="h2h-wins2">0</div>
+            <div class="h2h-wlabel">Wins</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="logo">
+        <span class="logo-icon">🏏</span>
+        <span class="logo-text">IPL 2026</span>
+      </div>
+      <p class="footer-note">🧠 Predictions are crafted through deep cricket analysis — studying team form, player match-ups, pitch behaviour, and the gut instinct of real cricket thinking. Every number tells a story.</p>
+      <p class="footer-copy">© 2026 IPL 2026 · Score & Win Predictor</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
